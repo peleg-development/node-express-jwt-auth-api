@@ -6,8 +6,8 @@ const userSchema = new mongoose.Schema(
     username: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    role: { type: String, default: "user" },
-    age: { type: Number }, // Added age
+    role: { type: String, default: "user", enum: ["user", "admin"] },
+    age: { type: Number },
   },
   { timestamps: true }
 );

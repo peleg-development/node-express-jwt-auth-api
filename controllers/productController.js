@@ -12,7 +12,6 @@ export const addProduct = async (req, res, next) => {
       publisher,
       isbn,
       stock,
-      //   createdBy: req.user._id
     });
     res.status(201).json(product);
   } catch (err) {
@@ -24,16 +23,13 @@ export const addProduct = async (req, res, next) => {
 export const getProducts = async (req, res, next) => {
   try {
     const query = {};
-    // console.log(">>>>>req.query", req.query.category);
 
-    // Category filter (case-insensitive)
     if (req.query.category) {
       query.category = {
-        $regex: new RegExp(`^${req.query.category.trim()}$`, "i"),
+        $regex: new RegExp(`^${req.query.category.trim().replace(/[.*+?^${}()|[\]\]/g, '\$&')}$`, "i"),
       };
     }
 
-    // Price range filter
     if (req.query.minPrice || req.query.maxPrice) {
       query.price = {};
       if (req.query.minPrice) query.price.$gte = Number(req.query.minPrice);
@@ -75,7 +71,6 @@ export const updateProduct = async (req, res, next) => {
 
 // Delete product
 export const deleteProduct = async (req, res, next) => {
-  console.log(">>>>>delet product function called")
   try {
     const product = await Product.findById(req.params.id);
     if (!product) {
@@ -83,7 +78,7 @@ export const deleteProduct = async (req, res, next) => {
       return next(new Error('Product not found'));
     }
 
-    await product.deleteOne(); // ✅ updated from remove()
+    await product.deleteOne();
     res.json({ message: 'Product deleted' });
   } catch (err) {
     next(err);

@@ -17,6 +17,7 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
+app.use(helmet());
 app.use(express.json({ limit: "30mb", extented: true }));
 app.use(express.urlencoded({ limit: "30mb", extented: true }));
 

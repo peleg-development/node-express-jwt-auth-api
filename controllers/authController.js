@@ -2,10 +2,8 @@ import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
 export const registerUser = async (req, res) => {
-  console.log(">>>>Register user function callled",req.body);
-
   try {
-    const { username, email, password, role, age } = req.body;
+    const { username, email, password, age } = req.body;
 
     if (!username || !email || !password) {
       return res
@@ -18,12 +16,10 @@ export const registerUser = async (req, res) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // Include optional fields role and age
     const user = await User.create({
       username,
       email,
       password,
-      role: role || "user",
       age: age || null,
     });
 
@@ -70,7 +66,6 @@ export const loginUser = async (req, res) => {
       username: user.username,
       email,
       token,
-      role: user.role,
     });
   } catch (error) {
     console.log(error);
